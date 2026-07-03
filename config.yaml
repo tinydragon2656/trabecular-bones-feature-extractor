@@ -1,0 +1,73 @@
+# Training Configuration
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.001
+  validation_split: 0.2
+  test_split: 0.2
+  early_stopping_patience: 10
+  reduce_lr_patience: 5
+  reduce_lr_factor: 0.5
+
+# Model Configuration
+model:
+  input_shape: [256, 256, 1]
+  loss_weights:
+    dice: 0.5
+    bce: 0.5
+  dropout_rate: 0.3
+  use_batch_norm: true
+
+# Data Configuration
+data:
+  image_size: 256
+  normalize: true
+  data_augmentation: true
+  augmentation_probability: 0.5
+
+# Feature Extraction
+features:
+  extract_all: true
+  features_to_extract:
+    - BV_TV
+    - trabecular_area
+    - trabecular_number
+    - trabecular_thickness_mean
+    - trabecular_thickness_max
+    - trabecular_separation_mean
+    - perimeter
+    - skeleton_density
+    - fractal_dimension
+    - contrast
+    - dissimilarity
+    - homogeneity
+    - entropy
+
+# Segmentation Post-Processing
+post_processing:
+  threshold: 0.5
+  remove_small_objects: true
+  min_object_size: 50
+  fill_holes: true
+  morphological_closing: true
+  closing_kernel_size: 3
+
+# Output Configuration
+output:
+  save_predictions: true
+  save_visualizations: true
+  save_reports: true
+  report_format: 'pdf'
+  visualization_dpi: 300
+
+# Paths
+paths:
+  data_dir: './data/raw/'
+  images_dir: './data/raw/images/'
+  masks_dir: './data/raw/masks/'
+  processed_dir: './data/processed/'
+  models_dir: './models/'
+  results_dir: './results/'
+  reports_dir: './results/reports/'
+  predictions_dir: './results/predictions/'
+  visualizations_dir: './results/visualizations/'
